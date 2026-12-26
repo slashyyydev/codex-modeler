@@ -1,4 +1,10 @@
-## NoMistake low-poly integration (2026-12-26)
+## NoMistake optimization suite (2026-12-26)
+- Reworked the mesh audit to report base/evaluated topology metrics and budgets.
+- Added a non-destructive optimizer that duplicates source meshes, adds an
+  editable Decimate modifier, supports ratio or per-object triangle targets,
+  skips shape-key meshes and optionally applies the modifier to the duplicate.
+- Added headless regression coverage and operational documentation.
+\n## NoMistake low-poly integration (2026-12-26)
 - Added a specialist doctrine for silhouette-led low-poly topology, polygon
   budgets, safe reduction, shading and quality gates.
 - Added a read-only Blender auditor for base/evaluated triangle counts, mesh

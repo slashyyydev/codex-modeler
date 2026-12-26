@@ -227,3 +227,11 @@ review and existing-model workflows.
   and JSON report.
 
 The auditor is diagnostic only. It never decimates or repairs automatically.
+
+
+## NoMistake low-poly production suite
+
+See [the operational guide](references/NOMISTAKE_LOW_POLY.md). The read-only
+audit measures base/evaluated topology and triangle counts. The optimizer
+creates separate copies in `NoMistake_Optimized`, preserves source meshes,
+and keeps Decimate editable unless `--apply-copy` is explicitly supplied.

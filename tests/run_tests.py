@@ -128,7 +128,7 @@ TESTS = {
     "chair": test_chair,
     "script": test_script,
     "hostcli": test_hostcli,
-    "setup": test_setup,
+    "setup": test_setup,\n    "lowpoly": lambda exe, out: blender_test(exe, "test_lowpoly.py", out),
 }
 
 

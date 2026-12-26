@@ -321,3 +321,34 @@ Workflow:
 
 The auditor never decimates, repairs, applies modifiers or saves the scene.
 A budget pass is not proof of visual quality or topology health.
+
+
+## NoMistake production and optimization system
+
+Read `references/lowpoly_mastery.md` for the modelling doctrine and
+`references/NOMISTAKE_LOW_POLY.md` for the operational tools.
+
+### Audit every low-poly deliverable
+Run `scripts/lowpoly_audit.py` on the saved scene. Report base and evaluated
+triangle counts separately, plus connected components, loose geometry,
+boundary/non-manifold edges, degenerate faces, UV layers and modifiers.
+Open boundaries are context-dependent, not automatically defects.
+
+### Optimize only on a duplicate
+Use `scripts/lowpoly_optimize.py` with `--ratio` or `--target-tris`.
+It creates a separate `NoMistake_Optimized` collection and leaves originals
+untouched. Decimate remains editable unless `--apply-copy` is explicitly
+requested; even then it is applied only to the duplicate. Shape-key meshes are
+skipped. The target triangle count is per object and is an approximate target.
+
+### Required before/after validation
+1. Save an audit report for the source.
+2. Create an optimized copy, never overwrite the source.
+3. Compare the same eight review views at the same resolution and camera.
+4. Check silhouette, proportions, UV seams, material borders, normals,
+   deformation and shading—not only triangle count.
+5. Run geometry checks and a final audit on the optimized result.
+6. Keep both versions until the user accepts the result.
+
+Never call an asset optimized or game-ready solely because it meets a triangle
+budget. Report measured counts, skipped objects and remaining uncertainties.
