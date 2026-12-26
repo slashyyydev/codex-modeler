@@ -297,3 +297,27 @@ what you found and propose the fix. Don't silently patch the installed copy:
 it is a git checkout and changes should go upstream (see `README.md` §
 Contributing). At the end of a long session, list the helpers you had to write
 that the skill lacked (name and file) and offer to upstream them.
+
+
+## NoMistake low-poly specialization
+
+For low-poly, stylized, game-ready or polygon-conscious tasks, read
+references/lowpoly_mastery.md before modelling. Low-poly means intentional
+topology and preserved silhouette, not simply a low triangle count.
+
+Workflow:
+1. Establish use, target platform, camera distance and style.
+2. Define a polygon budget only when it materially affects delivery; label assumptions.
+3. Mark silhouette-critical contours, joints, deformation zones and flat surfaces.
+4. Build a clean blockout with deliberate primitive/profile resolution.
+5. Run the read-only audit:
+   blender -b model.blend --python scripts/lowpoly_audit.py
+   Add Blender arguments after --, e.g. -- --json report.json --max-tris 5000.
+6. Review base and evaluated counts separately. Investigate dense patches,
+   loose edges, boundaries and non-manifold edges; open surfaces may be intentional.
+7. Optimize only through the documented reduction decision tree. Preserve
+   an untouched source and compare identical review views.
+8. Re-run geometry checks and review renders after meaningful changes.
+
+The auditor never decimates, repairs, applies modifiers or saves the scene.
+A budget pass is not proof of visual quality or topology health.

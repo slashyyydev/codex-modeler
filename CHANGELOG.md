@@ -1,3 +1,12 @@
+## NoMistake low-poly integration (2026-12-26)
+- Added a specialist doctrine for silhouette-led low-poly topology, polygon
+  budgets, safe reduction, shading and quality gates.
+- Added a read-only Blender auditor for base/evaluated triangle counts, mesh
+  size, UV/material slots, modifiers, boundary/loose/non-manifold edges and
+  dimensions, with optional budget gate and JSON output.
+- Preserved the original modelling and review pipeline; no destructive
+  decimation or automatic repair is performed.
+
 # Changelog
 
 ## 0.3.0 (2026-10-22)

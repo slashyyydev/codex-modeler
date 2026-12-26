@@ -211,3 +211,19 @@ helper, open an issue or a pull request. Please:
 
 MIT. See [LICENSE](LICENSE). The optional Blender MCP server is a separate
 project by the Blender Foundation (GPL-3.0) and isn't included here.
+
+
+## NoMistake low-poly mode
+
+This fork adds a low-poly-first doctrine and a read-only mesh budget auditor
+while retaining the original staged modelling, measured geometry, eight-view
+review and existing-model workflows.
+
+- Read references/lowpoly_mastery.md for topology, polygon budgets, safe
+  reduction, shading and review gates.
+- Run blender -b model.blend --python scripts/lowpoly_audit.py to inspect
+  base/evaluated triangle counts and topology indicators.
+- Add -- --max-tris 5000 --json report.json for a project-specific budget gate
+  and JSON report.
+
+The auditor is diagnostic only. It never decimates or repairs automatically.
